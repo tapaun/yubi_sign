@@ -1,0 +1,8 @@
+;; KeySigningRequest 1.0 20261212155649 (Sat Dec 12 16:56:49 2026)
+offlineksk.example.	3600	IN	DNSKEY	256 3 13 jY10oDV5IXmsQP8dOa4T5JcezhFqdcVbJMGuUG2SEGmMHEm6Dc2cspxN gBPR+R3viYGHnyk2kPlkUSOZfGh3LA==
+;; KeySigningRequest 1.0 20270616135140 (Wed Jun 16 15:51:40 2027)
+offlineksk.example.	3600	IN	DNSKEY	256 3 13 jY10oDV5IXmsQP8dOa4T5JcezhFqdcVbJMGuUG2SEGmMHEm6Dc2cspxN gBPR+R3viYGHnyk2kPlkUSOZfGh3LA==
+offlineksk.example.	3600	IN	DNSKEY	256 3 13 UQOQfMugSyU5QCW+Qrviztob8vox6VYgnJ6ehnCen7TevPv/98F2XeKf hNzSeo/Jv2QLB1hawzXRI+kJjb0EFQ==
+;; KeySigningRequest 1.0 20270626170140 (Sat Jun 26 19:01:40 2027)
+offlineksk.example.	3600	IN	DNSKEY	256 3 13 UQOQfMugSyU5QCW+Qrviztob8vox6VYgnJ6ehnCen7TevPv/98F2XeKf hNzSeo/Jv2QLB1hawzXRI+kJjb0EFQ==
+;; KeySigningRequest 1.0 generated at Sat Dec 12 16:56:49 2026 by 9.20.31-1+ubuntu24.04.1+deb.sury.org+1-Ubuntu
