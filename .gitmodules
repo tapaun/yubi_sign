@@ -1,4 +1,4 @@
 [submodule "external/ldns"]
 	path = external/ldns
 	url = https://github.com/Olipro/ldns.git
-	branch = stable-cmake
+	branch = develop-cmake

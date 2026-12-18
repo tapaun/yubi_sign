@@ -26,6 +26,15 @@
 #include "ksr/ksr_signer.h"
 #include "ksr/skr_writer.h"
 
+#if defined(_WIN32)
+#  ifdef min
+#    undef min
+#  endif
+#  ifdef max
+#    undef max
+#  endif
+#endif
+
 namespace {
     constexpr std::string_view usage =
         "Usage:\n"
@@ -226,8 +235,9 @@ namespace {
             throw std::runtime_error("Could not load the default OpenSSL provider");
         }
 
-        const OSSLProvider pkcs11(OSSL_PROVIDER_load(nullptr, "pkcs11"), &OSSL_PROVIDER_unload);
+        const OSSLProvider pkcs11(OSSL_PROVIDER_load(nullptr, "pkcs11prov"), &OSSL_PROVIDER_unload);
         if (!pkcs11) {
+	    ERR_print_errors_fp(stdout);
             throw std::runtime_error("Could not load OpenSSL pkcs11-provider. Check OPENSSL_MODULES");
         }
 

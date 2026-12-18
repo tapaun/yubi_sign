@@ -3,6 +3,8 @@
 #include <openssl/bio.h>
 #include <openssl/pem.h>
 
+#include <stdexcept>
+
 PemReader::PublicKey PemReader::read_public_key(const std::string &filename) {
     const std::unique_ptr<BIO, decltype(&BIO_free)> bio (BIO_new_file(filename.c_str(), "r"),
         &BIO_free);

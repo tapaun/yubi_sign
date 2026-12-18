@@ -3,6 +3,8 @@
 #include <openssl/x509.h>
 #include <openssl/ec.h>
 
+#include <stdexcept>
+
 std::vector<unsigned char> OpenSslSigner::sign_der(std::span<const unsigned char> data) const {
     const std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(), &EVP_MD_CTX_free);
     if (!ctx) { throw std::runtime_error("Failed to create EVP_MD_CTX"); }

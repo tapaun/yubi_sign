@@ -9,6 +9,15 @@
 #include "dns/signature_verifier.h"
 #include "dns/signing_data_builder.h"
 
+#if defined(_WIN32)
+#  ifdef min
+#    undef min
+#  endif
+#  ifdef max
+#    undef max
+#  endif
+#endif
+
 KsrSigner::KsrSigner(dns_record public_ksk, OpenSslSigner signer)
     : ksk_(std::move(public_ksk)), rr_set_builder_(ksk_), openssl_signer_(std::move(signer)) {}
 
