@@ -221,10 +221,15 @@ namespace {
 
         // Keep both providers active until run_sign has destroyed its key handles.
         using OSSLProvider = std::unique_ptr<OSSL_PROVIDER, decltype(&OSSL_PROVIDER_unload)>;
-        if (const OSSLProvider defaults(OSSL_PROVIDER_load(nullptr, "default"), &OSSL_PROVIDER_unload);
-            !defaults) throw std::runtime_error("Could not load the default OpenSSL provider");
-        if (const OSSLProvider pkcs11(OSSL_PROVIDER_load(nullptr, "pkcs11"), &OSSL_PROVIDER_unload);
-            !pkcs11) { throw std::runtime_error("Could not load OpenSSL pkcs11-provider. Check OPENSSL_MODULES"); }
+        const OSSLProvider defaults(OSSL_PROVIDER_load(nullptr, "default"), &OSSL_PROVIDER_unload);
+        if (!defaults) {
+            throw std::runtime_error("Could not load the default OpenSSL provider");
+        }
+
+        const OSSLProvider pkcs11(OSSL_PROVIDER_load(nullptr, "pkcs11"), &OSSL_PROVIDER_unload);
+        if (!pkcs11) {
+            throw std::runtime_error("Could not load OpenSSL pkcs11-provider. Check OPENSSL_MODULES");
+        }
 
         run_sign(argv[2], argv[3], argv[4], token.uri, times);
     }
